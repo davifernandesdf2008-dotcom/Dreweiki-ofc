@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dreweiki | Anime & RPG Commission Artist</title>
+
+<meta name="description" content="Dreweiki é artista digital especializado em anime, RPG, cartoon e fanart commissions. Custom digital art for the geek universe. Brazilian commission artist available worldwide.">
+<meta name="keywords" content="anime commissions, RPG character artist, custom digital art, fanart illustrator, mangá commissions, geek artist Brazil, digital commission worldwide">
+<meta name="author" content="Dreweiki">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Dreweiki | Digital Artist">
+<meta property="og:description" content="Anime, RPG & Fanart Commission Artist. Custom digital art worldwide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dreweiki.com">
+<meta property="og:image" content="preview.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+<link rel="apple-touch-icon" sizes="180x180" href="Logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="Logo.png">
+<link rel="icon" type="image/png" sizes="16x16" href="Logo.png">
+
+<style>
+
+/* ================= ROOT ================= */
+:root{
+--black:#06060a;
+--dark:#111118;
+--purple:#6a00ff;
+--pink:#ff007a;
+--white:#eaeaf0;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+
+body{
+font-family:'Inter',sans-serif;
+background:radial-gradient(circle at top,#141420,#06060a);
+color:var(--white);
+overflow-x:hidden;
+}
+
+/* LOADER */
+#loader{
+position:fixed;
+width:100%;height:100%;
+background:#06060a;
+display:flex;justify-content:center;align-items:center;
+z-index:9999;
+}
+.loader-line{
+width:220px;height:3px;
+background:linear-gradient(90deg,var(--purple),var(--pink));
+animation:load 1.4s infinite;
+}
+@keyframes load{
+0%{transform:scaleX(0)}
+50%{transform:scaleX(1)}
+100%{transform:scaleX(0)}
+}
+
+/* HEADER */
+header{
+position:fixed;
+top:0;width:100%;
+background:rgba(10,10,15,0.85);
+backdrop-filter:blur(10px);
+display:flex;justify-content:space-between;align-items:center;
+padding:18px 8%;
+z-index:1000;
+}
+.logo{
+font-family:'Permanent Marker',cursive;
+font-size:1.6rem;
+color:var(--pink);
+cursor:pointer;
+}
+nav{
+display:flex;gap:30px;align-items:center;
+}
+nav a{
+text-decoration:none;color:white;font-weight:500;
+transition:.3s;
+}
+nav a:hover{color:var(--purple);}
+.sobre-link{
+margin-left:40px;
+padding-left:30px;
+border-left:1px solid rgba(255,255,255,0.2);
+}
+.menu-toggle{display:none;font-size:26px;cursor:pointer;}
+
+@media(max-width:768px){
+nav{
+position:fixed;
+top:70px;right:-100%;
+background:#111118;
+flex-direction:column;
+width:230px;height:100vh;
+padding:40px;
+transition:.4s;
+}
+nav.active{right:0;}
+.menu-toggle{display:block;}
+}
+
+.nav-instagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b026ff;
+    transition: 0.3s ease;
+}
+
+.instagram-icon {
+    width: 22px;
+    height: 22px;
+    transition: 0.3s ease;
+    filter: drop-shadow(0 0 4px rgba(176, 38, 255, 0.6));
+}
+
+/* Neon fixo leve */
+.nav-instagram:hover .instagram-icon {
+    color: #ff008c;
+    filter: drop-shadow(0 0 6px #ff008c)
+            drop-shadow(0 0 12px #b026ff)
+            drop-shadow(0 0 18px #ff008c);
+    transform: scale(1.1);
+}
+
+/* SECTIONS */
+section{
+min-height:100vh;
+padding:130px 8%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+/* GLITCH */
+.glitch{
+font-size:3.2rem;
+position:relative;
+animation:glitch 2s infinite;
+}
+@keyframes glitch{
+0%{text-shadow:2px 0 var(--pink),-2px 0 var(--purple);}
+25%{text-shadow:-2px 0 var(--pink),2px 0 var(--purple);}
+50%{text-shadow:2px 2px var(--pink),-2px -2px var(--purple);}
+75%{text-shadow:-2px -2px var(--pink),2px 2px var(--purple);}
+100%{text-shadow:2px 0 var(--pink),-2px 0 var(--purple);}
+}
+
+/* GRID PROJETOS */
+.grid{
+display:grid;
+gap:25px;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+margin-top:60px;
+}
+.project{
+position:relative;
+overflow:hidden;
+border-radius:16px;
+box-shadow:0 0 15px rgba(255,0,122,0.15);
+transition:.4s;
+}
+.project img{
+width:100%;height:100%;
+object-fit:cover;
+display:block;
+}
+.project:hover{
+box-shadow:0 0 30px var(--pink),0 0 60px var(--purple);
+transform:scale(1.03);
+}
+.square{aspect-ratio:1/1;}
+.vertical{aspect-ratio:3/4;}
+.horizontal{aspect-ratio:4/3;}
+
+/* SERVICES */
+.services{
+display:grid;
+gap:30px;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+margin-top:60px;
+}
+.service{
+background:rgba(255,255,255,0.03);
+padding:30px;
+border-radius:18px;
+border:1px solid rgba(255,255,255,0.06);
+transition:.4s;
+}
+.service:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(106,0,255,0.3);
+}
+
+/* SVG GRAFITTI */
+.icon{
+width:45px;
+height:45px;
+margin-bottom:15px;
+stroke:var(--pink);
+stroke-width:2;
+fill:none;
+transition:.4s;
+}
+.service:hover .icon{
+stroke:var(--purple);
+}
+
+/* CONTACT */
+.whatsapp-btn{
+margin-top:30px;
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:16px 40px;
+border-radius:50px;
+background:linear-gradient(45deg,var(--purple),var(--pink));
+text-decoration:none;color:white;
+font-weight:600;
+transition:.3s;
+}
+.whatsapp-btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px var(--pink);
+}
+
+/* REVEAL */
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* CANVAS */
+canvas{
+position:fixed;
+top:0;left:0;
+z-index:-1;
+}
+
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-line"></div></div>
+
+<header>
+<div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">Dreweiki</div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav id="nav">
+<a href="#inicio">Início</a>
+<a href="#projetos">Projetos</a>
+<a href="#servicos">Serviços</a>
+<a href="#contato">Contato</a>
+<a href="sobre.html" class="sobre-link">Sobre mim</a>
+</nav>
+</header>
+
+<canvas id="bg"></canvas>
+
+<section id="inicio">
+<h1 class="glitch reveal">DREWEIKI</h1>
+<p class="reveal">Anime • RPG • Fanart Commission Artist</p>
+</section>
+
+<section id="projetos">
+<h2 class="reveal">Projetos</h2>
+<div class="grid">
+
+<!-- 6 VERTICAIS -->
+<div class="project vertical reveal"><img loading="lazy" src="Doni.jpeg" alt="Anime commission artwork"></div>
+<div class="project vertical reveal"><img loading="lazy" src="Francisco.jpeg" alt="RPG character art"></div>
+<div class="project vertical reveal"><img loading="lazy" src="dreweiki.jpeg" alt="Fandom illustration"></div>
+<div class="project vertical reveal"><img loading="lazy" src="Sacca.jpeg" alt="Custom anime portrait"></div>
+<div class="project vertical reveal"><img loading="lazy" src="Sacho.jpeg" alt="Digital character design"></div>
+<div class="project vertical reveal"><img loading="lazy" src="Joker Sapão.jpeg" alt="Geek fanart illustration"></div>
+<div class="project vertical reveal"><img loading="lazy" src="Joe.jpeg" alt="Geek fanart illustration"></div>
+<div class="project vertical reveal"><img loading="lazy" src="Davi.jpeg" alt="Geek fanart illustration"></div>
+
+
+
+<!-- 5 HORIZONTAIS -->
+<div class="project horizontal reveal"><img loading="lazy" src="Bonde do Moto Moto 2.jpeg" alt="RPG party illustration"></div>
+<div class="project horizontal reveal"><img loading="lazy" src="Bonde da cherry.jpeg" alt="Anime background art"></div>
+<div class="project horizontal reveal"><img loading="lazy" src="Eu y Lainy.jpeg" alt="Fandom group art"></div>
+<div class="project horizontal reveal"><img loading="lazy" src="jesus.jpeg" alt="Geek custom banner"></div>
+<div class="project horizontal reveal"><img loading="lazy" src="Judas.jpeg" alt="Digital landscape RPG"></div>
+
+<!-- 1 QUADRADA -->
+<div class="project square reveal"><img loading="lazy" src="drake.jpeg" alt="Square anime avatar art"></div>
+
+</div>
+</section>
+
+<section id="servicos">
+<h2 class="reveal">Serviços</h2>
+<div class="services">
+
+<div class="service reveal">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M3 20 L12 4 L21 20 Z"/>
+</svg>
+<h3>Commission Personalizada</h3>
+<p>Arte exclusiva nos estilos mangá, RPG, cartoon e fanart.</p>
+</div>
+
+<div class="service reveal">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M4 12 H20 M12 4 V20"/>
+</svg>
+<h3>Arte RPG</h3>
+<p>Personagens detalhados e ambientação épica.</p>
+</div>
+
+<div class="service reveal">
+<svg class="icon" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="8"/>
+</svg>
+<h3>Universo Geek</h3>
+<p>Criações inspiradas no mundo nerd e cultura pop.</p>
+</div>
+
+</div>
+</section>
+
+<section id="contato">
+<h2 class="reveal">Faça sua encomenda</h2>
+<a href="https://wa.me/5535997408896" target="_blank" class="whatsapp-btn reveal">
+📲 Chamar no WhatsApp
+</a>
+<p style="margin-top:20px;"> <a href="https://instagram.com/dreweiki" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="nav-instagram"
+   aria-label="Instagram Dreweiki">
+
+   <svg class="instagram-icon" viewBox="0 0 24 24" fill="none">
+      <path d="M16 3H8C5.238 3 3 5.238 3 8V16C3 18.762 5.238 21 8 21H16C18.762 21 21 18.762 21 16V8C21 5.238 18.762 3 16 3Z" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 8.5C10.067 8.5 8.5 10.067 8.5 12C8.5 13.933 10.067 15.5 12 15.5C13.933 15.5 15.5 13.933 15.5 12C15.5 10.067 13.933 8.5 12 8.5Z" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+   </svg>
+
+</a></p>
+</section>
+
+<script>
+
+/* LOADER */
+window.addEventListener("load",()=>{loader.style.display="none";});
+
+/* MENU */
+function toggleMenu(){
+document.getElementById("nav").classList.toggle("active");
+}
+
+/* REVEAL */
+const reveals=document.querySelectorAll(".reveal");
+window.addEventListener("scroll",()=>{
+reveals.forEach(el=>{
+if(el.getBoundingClientRect().top < window.innerHeight-100){
+el.classList.add("active");
+}
+});
+});
+
+/* FUNDO PARTICULAS + CONEXÕES */
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+let amount=window.innerWidth<768?60:120;
+
+for(let i=0;i<amount;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2+1,
+dx:(Math.random()-0.5)*0.5,
+dy:(Math.random()-0.5)*0.5
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+p.x+=p.dx;
+p.y+=p.dy;
+
+if(p.x<0||p.x>canvas.width)p.dx*=-1;
+if(p.y<0||p.y>canvas.height)p.dy*=-1;
+
+ctx.beginPath();
+ctx.fillStyle="rgba(255,0,122,0.6)";
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+});
+
+/* CONEXÕES */
+for(let a=0;a<particles.length;a++){
+for(let b=a;b<particles.length;b++){
+let dx=particles[a].x-particles[b].x;
+let dy=particles[a].y-particles[b].y;
+let dist=Math.sqrt(dx*dx+dy*dy);
+if(dist<120){
+ctx.strokeStyle="rgba(106,0,255,0.1)";
+ctx.lineWidth=1;
+ctx.beginPath();
+ctx.moveTo(particles[a].x,particles[a].y);
+ctx.lineTo(particles[b].x,particles[b].y);
+ctx.stroke();
+}
+}
+}
+
+requestAnimationFrame(animate);
+}
+animate();
+
+</script>
+
+</body>
+</html>

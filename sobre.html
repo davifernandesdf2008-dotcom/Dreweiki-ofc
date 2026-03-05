@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre Dreweiki | Commission Artist</title>
+<meta name="description" content="Conheça Dreweiki, artista digital especializado em anime, RPG e fandom commissions. Brazilian geek artist available worldwide.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+<link rel="apple-touch-icon" sizes="180x180" href="Logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="Logo.png">
+<link rel="icon" type="image/png" sizes="16x16" href="Logo.png">
+
+
+<style>
+/* ===== Reset & Body ===== */
+body{
+  font-family:'Inter',sans-serif;
+  background:#06060a;
+  color:#eaeaf0;
+  margin:0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== Fundo Animado com Partículas ===== */
+#particles {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  background: radial-gradient(circle at center, #111118, #06060a);
+  overflow:hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #ff007a, #b026ff);
+  opacity: 0.7;
+  animation: float 10s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% {transform: translateY(0) translateX(0) rotate(0deg);}
+  50% {transform: translateY(-50px) translateX(50px) rotate(180deg);}
+  100% {transform: translateY(0) translateX(0) rotate(360deg);}
+}
+
+/* ===== Header ===== */
+header{
+  position: fixed;
+  top:0;
+  width:100%;
+  padding: 20px 8%;
+  background:#111118;
+  box-shadow: 0 4px 20px rgba(255,0,122,0.5);
+  z-index: 1000;
+}
+.logo{
+  font-family:'Permanent Marker',cursive;
+  color:#ff007a;
+  cursor:pointer;
+  font-size: 1.8em;
+  text-shadow: 0 0 8px #ff007a, 0 0 16px #ff00ff;
+  transition: 0.3s ease;
+}
+.logo:hover {
+  color: #ff4ecf;
+  transform: scale(1.05);
+}
+
+/* ===== Container Principal ===== */
+.container{
+  min-height:100vh;
+  padding:150px 8%;
+  display:flex;
+  gap:60px;
+  align-items:center;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+
+/* ===== Texto ===== */
+.text{flex:1;}
+.text h1{
+  font-size:3em;
+  font-family:'Permanent Marker',cursive;
+  position: relative;
+  color: #ff00ff;
+  text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff007a, 0 0 20px #b026ff;
+  animation: glitch 2s infinite;
+}
+.text p{
+  line-height:1.6;
+  margin-bottom: 16px;
+  font-size:1.1em;
+  color: #eaeaf0;
+  text-shadow: 0 0 2px #ff007a, 0 0 4px #b026ff;
+}
+.button-container {
+  margin-top: 20px;
+}
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #ff007a;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: 0 0 6px #ff4ecf;
+  box-shadow: 0 0 10px #ff007a, 0 0 20px #b026ff;
+  transition: 0.3s ease;
+}
+.button:hover {
+  background: #b026ff;
+  box-shadow: 0 0 20px #ff00ff, 0 0 40px #ff007a;
+}
+
+/* ===== Foto ===== */
+.photo{flex:1;}
+.photo img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:18px;
+  box-shadow:0 0 25px #ff007a, 0 0 50px #b026ff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.photo img:hover{
+  transform: scale(1.05);
+  box-shadow:0 0 50px #ff007a, 0 0 100px #b026ff;
+}
+
+/* ===== Efeito Glitch ===== */
+@keyframes glitch {
+  0% {text-shadow: 2px 0 #ff007a, -2px 0 #b026ff;}
+  20% {text-shadow: -2px 2px #ff00ff, 2px -2px #ff007a;}
+  40% {text-shadow: 2px -2px #b026ff, -2px 2px #ff00ff;}
+  60% {text-shadow: -2px 0 #ff007a, 2px 0 #b026ff;}
+  80% {text-shadow: 2px 2px #ff00ff, -2px -2px #ff007a;}
+  100% {text-shadow: 2px 0 #ff007a, -2px 0 #b026ff;}
+}
+
+/* ===== Ícones SVG estilo Grafitti ===== */
+.icon-container{
+  display:flex;
+  gap:20px;
+  margin-top:20px;
+}
+.icon-container svg{
+  width:36px;
+  height:36px;
+  fill:none;
+  stroke:#ff007a;
+  stroke-width:2px;
+  filter: drop-shadow(0 0 6px #ff00ff);
+  transition: transform 0.3s ease, stroke 0.3s ease;
+  cursor:pointer;
+}
+.icon-container svg:hover{
+  transform: rotate(-10deg) scale(1.2);
+  stroke:#b026ff;
+}
+
+/* ===== Responsividade ===== */
+@media(max-width:768px){
+  .container{flex-direction:column;}
+  .photo img{
+    width:80%;
+    max-width:300px;
+    margin-top:20px;
+  }
+  .text h1{
+    font-size:2.2em;
+  }
+}
+
+/* ===== Animação Partículas Extras ===== */
+.particle:nth-child(odd){animation-duration:12s;}
+.particle:nth-child(even){animation-duration:8s;}
+</style>
+</head>
+<body>
+
+<!-- ===== Fundo Animado ===== -->
+<div id="particles"></div>
+
+<header>
+  <div class="logo" onclick="location.href='index.html'">Dreweiki</div>
+</header>
+
+<div class="container">
+  <div class="text">
+    <h1>Sobre Mim</h1>
+    <p>
+      Olá! Sou o Dreweiki, artista especializado em commissions nos estilos mangá, RPG, cartoon e fanart. Desenvolvo designs onde a criatividade é ilimitada e mergulha fundo em tudo que o universo geek tem a oferecer.
+    </p>
+    <p>
+      Me chame no WhatsApp para criarmos uma arte exclusiva pra você! Pagamento via Pix disponível.
+    </p>
+
+    <div class="icon-container">
+      <!-- Exemplo de ícones SVG estilo grafitti -->
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/></svg>
+      <svg viewBox="0 0 24 24"><polygon points="12,2 22,22 2,22"/></svg>
+    </div>
+
+    <div class="button-container">
+      <a href="index.html" class="button">Voltar à página principal</a>
+    </div>
+  </div>
+
+  <div class="photo">
+    <img src="David.jpeg" alt="Foto Dreweiki artista digital">
+    <div class="button-container">
+  </div>
+</div>
+
+<!-- ===== Script Partículas ===== -->
+<script>
+// Criar partículas dinâmicas
+const particlesContainer = document.getElementById('particles');
+const particleCount = 40;
+
+for(let i=0; i<particleCount; i++){
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  const size = Math.random()*10 + 5;
+  p.style.width = `${size}px`;
+  p.style.height = `${size}px`;
+  p.style.top = `${Math.random()*100}%`;
+  p.style.left = `${Math.random()*100}%`;
+  p.style.background = `radial-gradient(circle, rgba(255,0,122,0.8), rgba(176,38,255,0.6))`;
+  particlesContainer.appendChild(p);
+}
+</script>
+
+</body>
+</html>
